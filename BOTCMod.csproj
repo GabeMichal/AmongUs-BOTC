@@ -1,0 +1,79 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net6.0</TargetFramework>
+        <LangVersion>latest</LangVersion>
+        <DebugType>embedded</DebugType>
+
+        <Version>0.0.5</Version>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <GamePlatform Condition="'$(GamePlatform)' == ''">Steam</GamePlatform>
+        <GameVersion Condition="'$(GamePlatform)' == 'Steam'">2025.3.25</GameVersion>
+        <GameVersion Condition="'$(GamePlatform)' == 'Itch'">2025.3.25</GameVersion>
+
+        <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+
+        <BaseOutputPath>C:\Program Files (x86)\Steam\steamapps\common\Among Us - BOTC\BepInEx\plugins</BaseOutputPath>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <None Remove="Assets\AirshipAdmin.png" />
+      <None Remove="Assets\Assassin.png" />
+      <None Remove="Assets\Boomdandy.png" />
+      <None Remove="Assets\Butler.png" />
+      <None Remove="Assets\Crosshair.png" />
+      <None Remove="Assets\Imp.png" />
+      <None Remove="Assets\Lleech.png" />
+      <None Remove="Assets\MiraAdmin.png" />
+      <None Remove="Assets\Monk.png" />
+      <None Remove="Assets\Ogre.png" />
+      <None Remove="Assets\Organ_Grinder.png" />
+      <None Remove="Assets\Philosopher.png" />
+      <None Remove="Assets\Poisoner.png" />
+      <None Remove="Assets\PolusAdmin.png" />
+      <None Remove="Assets\Sailor.png" />
+      <None Remove="Assets\SkeldAdmin.png" />
+      <None Remove="Assets\Snake_Charmer.png" />
+      <None Remove="Assets\Soldier.png" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <EmbeddedResource Include="Assets\AirshipAdmin.png" />
+      <EmbeddedResource Include="Assets\Assassin.png" />
+      <EmbeddedResource Include="Assets\Boomdandy.png" />
+      <EmbeddedResource Include="Assets\Butler.png" />
+      <EmbeddedResource Include="Assets\Crosshair.png" />
+      <EmbeddedResource Include="Assets\CrosshairBg.png" />
+      <EmbeddedResource Include="Assets\Imp.png" />
+      <EmbeddedResource Include="Assets\Lleech.png" />
+      <EmbeddedResource Include="Assets\MiraAdmin.png" />
+      <EmbeddedResource Include="Assets\Monk.png" />
+      <EmbeddedResource Include="Assets\Ogre.png" />
+      <EmbeddedResource Include="Assets\Organ_Grinder.png" />
+      <EmbeddedResource Include="Assets\Philosopher.png" />
+      <EmbeddedResource Include="Assets\Poisoner.png" />
+      <EmbeddedResource Include="Assets\PolusAdmin.png" />
+      <EmbeddedResource Include="Assets\Sailor.png" />
+      <EmbeddedResource Include="Assets\SkeldAdmin.png" />
+      <EmbeddedResource Include="Assets\Snake_Charmer.png" />
+      <EmbeddedResource Include="Assets\Soldier.png" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Reactor" Version="2.4.0-ci.344" />
+        <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.733" Private="false" ExcludeAssets="runtime;native" />
+        <PackageReference Include="AmongUs.GameLibs.$(GamePlatform)" Version="$(GameVersion)" PrivateAssets="all" />
+
+        <PackageReference Include="BepInEx.AutoPlugin" Version="1.1.0" PrivateAssets="all" />
+        <PackageReference Include="BepInEx.IL2CPP.MSBuild" Version="2.0.1" PrivateAssets="all" ExcludeAssets="runtime" />
+    </ItemGroup>
+
+    <Target Name="Copy" AfterTargets="Build" Condition="'$(AmongUs)' != ''">
+        <CreateItem Include="$(TargetDir)\*.dll" Exclude="$(TargetPath)">
+            <Output TaskParameter="Include" ItemName="DEPSD" />
+        </CreateItem>
+        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(AmongUs)/BepInEx/plugins/" UseSymboliclinksIfPossible="true" />
+        <Move SourceFiles="@(DEPSD)" DestinationFolder="$(TargetDir)\depends\" OverwriteReadOnlyFiles="true" />
+    </Target>
+</Project>
